@@ -8,25 +8,27 @@
 
 - `SKILL.md` 保持短小，细则放在 `references/`，按需读取，不占满上下文。
 - 约 30 组正反例，覆盖中英文混排、长句、语态、数值、标点、结构和文件名。
-- `check-style.ps1` 检查可机器判定的项目：中英文间距、全角数字、中文里的半角标点、重复标点、非标准省略号、标题跳级等。
+- `check-style.pl`（macOS / Linux）与 `check-style.ps1`（Windows）检查可机器判定的项目：中英文间距、全角数字、中文里的半角标点、重复标点、非标准省略号、标题跳级等。
 - 一条命令装进 DSH，并写入全局默认规则，之后写中文文档自动遵守。
 
 ## 安装
 
-要求：Windows 10/11、PowerShell 5.1 或更高、已安装 DSH。
+要求：macOS 10.15 或更高（Linux 亦可）、已安装 DSH。检查脚本用系统自带的 Perl，安装脚本用系统自带的 Bash，都不需要额外装运行时。
 
-```powershell
+```bash
 git clone https://github.com/shenchenyu123/chinese-tech-writing-skill.git
 cd chinese-tech-writing-skill
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+./install.sh
 ```
 
 没有安装 Git 时，在 [Releases](https://github.com/shenchenyu123/chinese-tech-writing-skill/releases/latest) 下载 Source code (zip)，解压后进入文件夹，直接运行第三条命令即可。
 
+Windows 用户改用 `install.ps1`，命令见 [INSTALL.md](INSTALL.md)。
+
 安装脚本会：
 
-1. 把 `chinese-tech-writing` 复制到 `%USERPROFILE%\.dsh\skills\chinese-tech-writing\`；
-2. 把默认写作规则追加到 `%USERPROFILE%\.dsh\AGENTS.md`，用 `<!-- chinese-tech-writing:begin/end -->` 包住，不覆盖已有内容。
+1. 把 `chinese-tech-writing` 复制到 `~/.dsh/skills/chinese-tech-writing/`；
+2. 把默认写作规则追加到 `~/.dsh/AGENTS.md`，用 `<!-- chinese-tech-writing:begin/end -->` 包住，不覆盖已有内容。
 
 设置过 `DSH_HOME` 时优先使用它。装完新开一个会话，问「你现在默认遵守哪些写作规范？」，能答出技能名和 `AGENTS.md` 路径即成功。
 
@@ -34,15 +36,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 
 | 参数 | 作用 |
 | --- | --- |
-| `-Force` | 技能目录已存在时覆盖 |
-| `-NoDefault` | 只装技能，不写 `AGENTS.md` |
-| `-Uninstall` | 删除技能，并移除规则段 |
-| `-DshHome <路径>` | 安装到指定的 DSH 目录 |
+| `--force` | 技能目录已存在时覆盖 |
+| `--no-default` | 只装技能，不写 `AGENTS.md` |
+| `--uninstall` | 删除技能，并移除规则段 |
+| `--dsh-home <路径>` | 安装到指定的 DSH 目录 |
 
 ### 卸载
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall
+```bash
+./install.sh --uninstall
 ```
 
 ## 使用
@@ -59,28 +61,30 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall
 
 ```text
 .
-├─ install.ps1              Windows 安装脚本（复制技能、写 AGENTS.md）
+├─ install.sh               macOS / Linux 安装脚本（复制技能、写 AGENTS.md）
+├─ install.ps1              Windows 安装脚本
 ├─ INSTALL.md               安装、验证、卸载、常见问题
 ├─ agents-snippet.md        手动安装时复制到 AGENTS.md 的规则片段
-└─ chinese-tech-writing\
+└─ chinese-tech-writing/
    ├─ SKILL.md              技能入口：工作流与硬规则
-   ├─ references\
+   ├─ references/
    │  ├─ style-guide.md     规范详版
    │  ├─ examples.md        正例与反例
    │  └─ checklist.md       交付检查清单
-   ├─ scripts\
-   │  └─ check-style.ps1    机械检查脚本
+   ├─ scripts/
+   │  ├─ check-style.pl     机械检查脚本（macOS / Linux）
+   │  └─ check-style.ps1    机械检查脚本（Windows）
    ├─ LICENSE
    └─ ATTRIBUTION.md
 ```
 
 ## 检查脚本
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\chinese-tech-writing\scripts\check-style.ps1 -Path .\docs
+```bash
+perl ./chinese-tech-writing/scripts/check-style.pl ./docs
 ```
 
-输出每处问题的文件、行号、规则编号和修改提示。`-FailOnIssues` 可在存在错误时返回退出码 1，便于接入 CI。需要保留错误示例的段落，用 `<!-- style-check: off -->` 和 `<!-- style-check: on -->` 包起来。
+输出每处问题的文件、行号、规则编号和修改提示。加 `--fail-on-issues` 时，存在必须修改的问题就返回退出码 1，便于接入 CI。需要保留错误示例的段落，用 `<!-- style-check: off -->` 和 `<!-- style-check: on -->` 包起来。
 
 ## 来源与许可
 

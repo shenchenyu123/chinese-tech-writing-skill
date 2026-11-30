@@ -23,7 +23,7 @@ whenToUse: 当用户要求写中文技术文档、润色技术文本、统一术
 2. **定骨架**：先写标题大纲，最多四级。检查不跳级、无孤立编号、子标题不与父标题同名，再动笔写句子。
 3. **起草**：一个段落一个主题，中心句放段首；先结论后细节；一段不超过七行，最佳不超过四行。
 4. **改写**：长句拆到 20 字上下；被动改主动，否定改肯定；删形容词、空动词和套话；统一术语。
-5. **机器自检**：运行 `scripts/check-style.ps1`，扫中英文空格、全角半角、重复标点、标题层级等机械问题。Windows 下用 `powershell -NoProfile -ExecutionPolicy Bypass -File` 调用。
+5. **机器自检**：运行 `scripts/check-style.pl`，扫中英文空格、全角半角、重复标点、标题层级等机械问题。macOS / Linux 用 `perl` 调用，系统自带 Perl 即可；Windows 用 `scripts/check-style.ps1`，通过 `powershell -NoProfile -ExecutionPolicy Bypass -File` 调用。
 6. **人工自检**：按 `references/checklist.md` 逐项过；最后通读一遍，只改错，不再加内容。
 
 ## 五条最容易违反的硬规则
