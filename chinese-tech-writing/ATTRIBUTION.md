@@ -13,7 +13,8 @@
 - `references/style-guide.md`：按“可直接执行”的方式重排条款，保留原规范的编号顺序；标注“补充”的条目是新增实践。
 - `references/examples.md`：按问题类型重新组织正例与反例，补充技术文档场景的例子。
 - `references/checklist.md`：新增交付检查清单，原规范没有对应内容。
-- `scripts/check-style.ps1`：新增的机械检查脚本，把可判定的条款变成检查项。
+- `scripts/check-style.pl`：macOS / Linux 的机械检查脚本，用系统自带的 Perl，把可判定的条款变成检查项。
+- `scripts/check-style.ps1`：同等功能的 Windows 版本，保留给 PowerShell 环境。
 
 规范条款与示例的事实内容来自原仓库；重写、编排和新增部分同样以公共领域发布，见 `LICENSE`。
 

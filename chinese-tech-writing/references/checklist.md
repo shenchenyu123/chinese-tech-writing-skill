@@ -8,11 +8,11 @@
 
 ## 1. 机器检查
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File <skill目录>\scripts\check-style.ps1 -Path <文档或目录>
+```bash
+perl <skill目录>/scripts/check-style.pl <文档或目录>
 ```
 
-Windows 默认执行策略禁止运行脚本，所以要带 `-ExecutionPolicy Bypass`。已安装 PowerShell 7 时，把 `powershell` 换成 `pwsh`，并去掉这个参数。故意保留错误示例的段落，可以用 `<!-- style-check: off -->` 和 `<!-- style-check: on -->` 包起来。
+macOS 与 Linux 自带 Perl，不需要额外安装。加上 `--fail-on-issues` 后，存在必须修改的问题时返回退出码 1，可以接入 CI。Windows 改用 `scripts/check-style.ps1`，用 `powershell -NoProfile -ExecutionPolicy Bypass -File` 调用。故意保留错误示例的段落，可以用 `<!-- style-check: off -->` 和 `<!-- style-check: on -->` 包起来。
 
 | 编号 | 检查项 | 处理 |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Windows 默认执行策略禁止运行脚本，所以要带 `-ExecutionPolicy By
 | S08 | 标题跳级 | 必改 |
 | S09 | 标题末尾点号 | 必改；问号、叹号视语气保留 |
 
-脚本会跳过代码块和行内代码，不会把代码里的标点当成问题。
+脚本会跳过代码块、行内代码和 HTML 注释，不会把代码里的标点当成问题。
 
 ## 2. 内容与事实
 
